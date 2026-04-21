@@ -1,108 +1,26 @@
-# LLMProxy Python Client
+# VirtualTA
 
-This directory contains the **Python client** for interacting with the
-LLMProxy backend.\
-It also includes example scripts for generating text, retrieving stored
-content, uploading data, and inspecting model metadata.
+An AI-powered chatbot that helps Tufts CS students learn C++ concepts and navigate course assignments. Built on top of LLMProxy with retrieval-augmented generation (RAG) over course materials.
 
+## What it does
 
-------------------------------------------------------------------------
+- Answers questions about C++ programming concepts covered in Tufts CS courses
+- Helps students understand assignment requirements and expectations
+- Provides context-aware responses grounded in actual course lecture slides and handouts
 
-## Installation
+## Tech stack
 
-From inside the `py/` directory:
+- **Python 3.8+**
+- **LLMProxy** — Tufts' internal LLM backend (via AWS API Gateway) that gives acces to multiple LLMs; we used GPT 4o-mini for it's relatable conversation style
+- **RAG** — course PDFs are uploaded from the CS 11 and CS 15 course websites and indexed so the chatbot answers from real course content
 
-``` bash
-pip install .
+## File structure
+
 ```
-
-This installs the `llmproxy` package into your environment.
-
-------------------------------------------------------------------------
-
-## Install from Git (internal)
-
-Install directly from the repo using a tag:
-
-``` bash
-pip install "llmproxy @ git+https://github.com/<ORG>/<REPO>.git@py-v0.1.3#subdirectory=py"
+VirtualTA/
+├── llmproxy/
+│   ├── main.py        # LLMProxy client (generate, retrieve, upload)
+│   └── __init__.py
+├── pyproject.toml
+└── .env               # API key and endpoint (not committed)
 ```
-
-For private/internal repos, use a token with read access:
-
-``` bash
-pip install "llmproxy @ git+https://<TOKEN>@github.com/<ORG>/<REPO>.git@py-v0.1.3#subdirectory=py"
-```
-
-------------------------------------------------------------------------
-
-------------------------------------------------------------------------
-
-## Configuration & API Key
-
-Before running any examples, create a `.env` file containing:
-
-    LLMPROXY_API_KEY="your-api-key-here"
-    LLMPROXY_ENDPOINT="https://a061igc186.execute-api.us-east-1.amazonaws.com/prod"
-
-
-Place the `.env` file either:
-
--   in `py/examples/`
--   in your project folder
-
-------------------------------------------------------------------------
-
-## Core Operations
-
-The Python client exposes five high-level functions:
-
-### `generate(model, system, query, …)`
-
-Send a generation request.
-
-### `retrieve(document_id, …)`
-
-Retrieve stored content
-
-### `upload_text(text, …)`
-
-Upload raw text to the backend.
-
-### `upload_file(path, …)`
-
-Upload a PDF for processing/storage.
-
-Check `llmproxy/main.py` for full argument lists and defaults.
-
-------------------------------------------------------------------------
-
-## Example Usage
-
-### Basic text generation
-
-``` python
-from llmproxy import LLMProxy
-
-client = LLMProxy()
-
-response = client.generate(
-    model="4o-mini",
-    system="Answer humorously.",
-    query="Who are the Jumbos?",
-    lastk=5
-)
-
-print(response)
-```
-
-------------------------------------------------------------------------
-
-## Run an Example Script
-
-``` bash
-cd py/examples
-python generate.py
-```
-
-For source installs, the examples are included in the sdist (not in the wheel).
