@@ -1,4 +1,4 @@
-# VirtualTA
+# CS Tutor
 
 An AI-powered chatbot that helps Tufts CS students learn C++ concepts and navigate course assignments. Built on top of LLMProxy with retrieval-augmented generation (RAG) over course materials.
 
